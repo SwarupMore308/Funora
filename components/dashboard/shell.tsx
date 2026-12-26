@@ -1,0 +1,10 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Logo } from "@/components/art/art";
+import { logout } from "@/lib/actions/account";
+export function DashShell({ title, links, children, name, extra }: { title: string; links: [string, string][]; children: React.ReactNode; name?: string; extra?: [string, string] }) {
+  const path = usePathname();
+  const on = (h: string) => (h === "/dashboard" || h === "/admin" ? path === h : path.startsWith(h.split("?")[0]!));
+  return <div className="min-h-dvh bg-white lg:grid lg:grid-cols-[250px_1fr]"><aside className="border-b-2 border-line lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:border-b-0 lg:border-r-2"><div className="flex items-center justify-between p-4"><Link href="/" className="flex items-center gap-2 font-display text-2xl font-extrabold" aria-label="Funora home"><Logo className="h-8 w-7" />funora</Link><Link href="/create" className="btn btn-primary btn-sm lg:hidden">Create</Link></div><nav aria-label={title} className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:overflow-visible">{links.map(([h, l]) => <Link key={h} href={h} aria-current={on(h) ? "page" : undefined} className={`flex min-h-11 items-center whitespace-nowrap rounded-xl px-4 font-bold ${on(h) ? "bg-ink text-white" : "hover:bg-mist"}`}>{l}</Link>)}</nav><div className="hidden gap-2 p-4 lg:grid"><Link href="/create" className="btn btn-primary">Create something</Link>{extra && <Link href={extra[0]} className="btn btn-quiet btn-sm">{extra[1]}</Link>}<p className="truncate pt-2 text-muted">{name}</p><form action={logout}><button className="btn btn-quiet btn-sm w-full">Sign out</button></form></div></aside><main id="main" className="min-w-0 p-4 pb-16 sm:p-8"><div className="mx-auto max-w-5xl">{children}</div>{<form action={logout} className="mt-12 flex gap-2 lg:hidden">{extra && <Link href={extra[0]} className="btn btn-quiet btn-sm">{extra[1]}</Link>}<button className="btn btn-quiet btn-sm">Sign out</button></form>}</main></div>;
+}

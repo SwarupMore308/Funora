@@ -1,0 +1,40 @@
+/**
+ * Starting dates for festivals that follow lunar, lunisolar or local calendars.
+ * All are marked approximate: sightings and regional calendars can shift them by a day or more.
+ * They seed the festival_events table; after that, Admin > Festivals is where dates are kept.
+ */
+export const SEED_DATES: { festival: string; startsOn: string; endsOn?: string; note?: string }[] = [
+  { festival: "makar-sankranti", startsOn: "2027-01-15", note: "14 January in some regions." },
+  { festival: "pongal", startsOn: "2027-01-15", endsOn: "2027-01-17", note: "Bhogi is the day before." },
+  { festival: "lunar-new-year", startsOn: "2027-02-06" },
+  { festival: "ramadan", startsOn: "2027-02-08", endsOn: "2027-03-09", note: "Begins with the sighting of the moon. Often a day later in India." },
+  { festival: "mahashivratri", startsOn: "2027-03-06" },
+  { festival: "eid-al-fitr", startsOn: "2027-03-10", note: "9, 10 or 11 March, depending on the moon." },
+  { festival: "nowruz", startsOn: "2027-03-21", note: "At the spring equinox, 20 or 21 March depending on time zone." },
+  { festival: "holi", startsOn: "2027-03-22", note: "Some calendars list 23 March. Holika Dahan is the evening before." },
+  { festival: "gudi-padwa", startsOn: "2027-04-07" },
+  { festival: "ugadi", startsOn: "2027-04-07" },
+  { festival: "vaisakhi", startsOn: "2027-04-14", note: "13 or 14 April." },
+  { festival: "ram-navami", startsOn: "2027-04-15" },
+  { festival: "mahavir-jayanti", startsOn: "2027-04-19", note: "18 or 19 April." },
+  { festival: "akshaya-tritiya", startsOn: "2027-05-09" },
+  { festival: "eid-al-adha", startsOn: "2027-05-17", note: "16, 17 or 18 May, depending on the moon." },
+  { festival: "buddha-purnima", startsOn: "2027-05-20" },
+  { festival: "vesak", startsOn: "2027-05-20", note: "Dates differ between countries." },
+  { festival: "islamic-new-year", startsOn: "2027-06-06", note: "Depends on the moon." },
+  { festival: "mawlid", startsOn: "2027-08-15", note: "Around 14 to 16 August. Shia communities observe it about five days later." },
+  { festival: "raksha-bandhan", startsOn: "2027-08-17" },
+  { festival: "janmashtami", startsOn: "2027-08-25", note: "24 August in some traditions." },
+  { festival: "paryushan", startsOn: "2027-08-29", endsOn: "2027-09-05", note: "Shvetambara dates vary by group. Das Lakshan follows." },
+  { festival: "ganesh-chaturthi", startsOn: "2027-09-04", endsOn: "2027-09-14" },
+  { festival: "onam", startsOn: "2027-09-12", note: "Thiruvonam, the main day." },
+  { festival: "navratri", startsOn: "2027-09-30", endsOn: "2027-10-08" },
+  { festival: "durga-puja", startsOn: "2027-10-05", endsOn: "2027-10-09" },
+  { festival: "dussehra", startsOn: "2027-10-09" },
+  { festival: "karwa-chauth", startsOn: "2027-10-18" },
+  { festival: "diwali", startsOn: "2027-10-29", note: "Lakshmi Puja. The festival runs for about five days." },
+  { festival: "bandi-chhor-divas", startsOn: "2027-10-29" },
+  { festival: "diwali-jain", startsOn: "2027-10-29" },
+  { festival: "gurpurab", startsOn: "2027-11-14", note: "Birth anniversary of Guru Nanak Dev." },
+  { festival: "hanukkah", startsOn: "2027-12-24", endsOn: "2028-01-01", note: "Begins at sundown." },
+];

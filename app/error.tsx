@@ -1,0 +1,2 @@
+"use client";
+export default function ErrorPage({ reset }: { error: Error; reset: () => void }) { return <main className="grid min-h-[70dvh] place-items-center p-6 text-center"><div><h1 className="text-4xl">This page did not load</h1><p className="mx-auto mt-2 max-w-md text-lg">Something went wrong on our side. Try again, and if it keeps happening, tell us through the contact page.</p><button type="button" className="btn btn-primary mt-6" onClick={reset}>Try again</button></div></main>; }

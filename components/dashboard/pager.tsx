@@ -1,0 +1,2 @@
+import Link from "next/link";
+export function Pager({ page, total, size, href }: { page: number; total: number; size: number; href: (p: number) => string }) { const n = Math.ceil(total / size); if (n <= 1) return null; return <nav aria-label="Pages" className="mt-8 flex items-center justify-center gap-4">{page > 1 && <Link className="btn btn-quiet btn-sm" href={href(page - 1)}>Previous</Link>}<span className="font-bold">Page {page} of {n}</span>{page < n && <Link className="btn btn-quiet btn-sm" href={href(page + 1)}>Next</Link>}</nav>; }

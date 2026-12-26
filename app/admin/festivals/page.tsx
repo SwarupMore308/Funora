@@ -1,0 +1,17 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { DateForm, DeleteRow, MessageAdder, Switch } from "@/components/dashboard/admin-ui";
+import { CELEBRATIONS, getCelebration } from "@/content/registry";
+import { requireAdmin } from "@/lib/admin";
+import { formatDate, nextDate, type EventRow } from "@/lib/dates";
+export const metadata: Metadata = { title: "Festivals" };
+export default async function Festivals({ searchParams }: { searchParams: Promise<{ festival?: string }> }) {
+  const db = await requireAdmin(), pick = getCelebration((await searchParams).festival ?? "diwali")!.key;
+  const [{ data: ev }, { data: msgs }] = await Promise.all([db.from("festival_events").select("*").order("starts_on"), db.from("festival_templates").select("*").eq("festival_key", pick).order("language")]);
+  const events = (ev ?? []) as (EventRow & { id: string })[], options = CELEBRATIONS.map((c) => ({ key: c.key, name: c.name }));
+  const missing = CELEBRATIONS.filter((c) => c.date.type === "varies" && c.section === "festivals" && !nextDate(c, events));
+  return <><h1 className="text-4xl font-extrabold">Festivals</h1>{missing.length > 0 && <p role="status" className="mt-5 rounded-2xl bg-gold-soft p-4"><strong>These need their next date:</strong> {missing.map((m) => m.name).join(", ")}.</p>}
+    <section className="mt-8"><h2 className="text-2xl">Add or correct a date</h2><p className="mb-3 mt-1 text-muted">Saving the same start date again updates it. Clear “Approximate” only when the date is officially confirmed. Fixed and calculable days, such as Christmas, Easter and Mother&apos;s Day, need no entry.</p><DateForm festivals={options} /></section>
+    <section className="mt-10"><h2 className="mb-3 text-2xl">Dates</h2><div className="overflow-x-auto"><table className="w-full min-w-[640px] text-left"><thead><tr className="border-b-2 border-line">{["Festival", "Date", "Region", "Note", ""].map((h) => <th key={h} className="p-2">{h}</th>)}</tr></thead><tbody>{events.map((e) => <tr key={e.id} className="border-b border-line"><td className="p-2 font-bold">{getCelebration(e.festival_key)?.name ?? e.festival_key}</td><td className="p-2">{formatDate(e.starts_on)}{e.ends_on && ` to ${formatDate(e.ends_on)}`}{e.is_approximate && <span className="pill ml-2 bg-gold-soft">Approximate</span>}</td><td className="p-2">{e.region}</td><td className="p-2">{e.note}</td><td className="p-2"><DeleteRow kind="date" id={e.id} what="this date" /></td></tr>)}</tbody></table></div></section>
+    <section className="mt-10"><h2 className="mb-3 text-2xl">Greeting messages</h2><MessageAdder festivals={options} /><nav aria-label="Festival" className="mt-5 flex flex-wrap gap-1.5">{options.map((o) => <Link key={o.key} href={`?festival=${o.key}`} scroll={false} className={`rounded-lg px-3 py-1.5 font-bold ${o.key === pick ? "bg-ink text-white" : "bg-mist"}`}>{o.name}</Link>)}</nav><ul className="mt-4 grid gap-2">{(msgs ?? []).map((m) => <li key={m.id} className="panel flex flex-wrap items-center gap-4 p-3"><span className="flex-1 basis-60">{m.message}<br /><span className="text-muted">{{ en: "English", hi: "Hindi", mr: "Marathi" }[m.language as "en"]}</span></span><span className="flex items-center gap-2">Reviewed<Switch on={m.is_reviewed} label="Reviewed" action={{ fn: "message", id: m.id }} /></span><DeleteRow kind="message" id={m.id} what="this message" /></li>)}</ul></section></>;
+}

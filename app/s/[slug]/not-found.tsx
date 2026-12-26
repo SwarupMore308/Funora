@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { Motif, activityVars } from "@/components/art/art";
+export default function Gone() { return <main className="grid min-h-dvh place-items-center bg-sky-soft p-6 text-center"><div style={activityVars("kite-day")}><Motif name="kite" className="mx-auto w-32" /><h1 className="mt-4 text-4xl">This page has flown away</h1><p className="mx-auto mt-2 max-w-md text-lg">It may have expired, been taken down by the person who made it, or the link may be missing a letter. Ask them to send it again.</p><Link className="btn btn-primary mt-6" href="/">Visit Funora</Link></div></main>; }

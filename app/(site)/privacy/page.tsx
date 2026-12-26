@@ -1,0 +1,13 @@
+import Link from "next/link";
+import { Breadcrumbs } from "@/components/seo/jsonld";
+import { meta } from "@/lib/seo";
+export const metadata = meta({ title: "Privacy policy", description: "What Funora stores, why, and how to delete it.", path: "/privacy" });
+export default function Privacy() { return <div className="shell"><Breadcrumbs items={[["Home", "/"], ["Privacy", "/privacy"]]} /><article className="prose-f text-lg"><h1 className="mb-2 text-5xl font-extrabold">Privacy</h1><p className="text-muted">Last updated 26 December 2026</p>
+<h2>If you have an account</h2><p>We store your email address, display name, optional username and photo, language choice, and what you create. If you sign in with Google, we receive your name and email from Google. Passwords are handled by our authentication provider, Supabase, and are never visible to us.</p>
+<h2>If you open a page someone sent you</h2><p>You do not need an account. If you answer a quiz, vote or leave a message, the creator of that page receives what you wrote and the name you typed, if you typed one. We set one cookie containing a random number so that a vote or quiz attempt counts once. It is turned into a scrambled code before it is stored and is not used to follow you between pages.</p>
+<h2>Counting visits</h2><p>We keep daily totals such as how many times a page was opened. The totals do not include who opened it, their address or their device. To stop spam, a scrambled version of your network address is kept for up to two days in a separate list.</p>
+<h2>Photos</h2><p>Photos are resized on your device before upload, which removes location data. They are stored privately and can be opened only by you, or by people viewing a page you have published them on.</p>
+<h2>Who can see your pages</h2><p>Drafts are visible only to you. Published pages can be opened by anyone with the link. Unless you choose otherwise, we ask search engines not to list them.</p>
+<h2>Service providers</h2><p>Funora runs on Vercel (hosting) and Supabase (database, sign-in and file storage). They process data on our behalf.</p>
+<h2>Deleting your data</h2><ul><li>Delete any creation from your dashboard. Its responses and photos go with it.</li><li>Delete your whole account from <Link className="link" href="/dashboard/settings">Account settings</Link>. This removes your profile, creations, responses and photos straight away.</li><li>If you left a message on someone else&apos;s page and want it removed, ask the creator or <Link className="link" href="/contact">contact us</Link>.</li></ul>
+<h2>Children</h2><p>Accounts are for people aged 13 and over, or the minimum age in your country. Where the law requires a parent&apos;s consent, please get it before creating an account.</p></article></div>; }

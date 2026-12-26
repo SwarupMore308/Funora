@@ -1,0 +1,12 @@
+import type { CategoryKey } from "@/types";
+export interface Category { key: CategoryKey; name: string; short: string; headline: string; description: string; motifs: string[]; theme: string }
+export const CATEGORIES: Category[] = [
+  { key: "greetings", name: "Greetings", short: "Cards, letters and little websites", headline: "Say it with more than a forward", description: "Make birthday cards, letters in envelopes, invitations and small personal websites, each with its own link to share on WhatsApp.", motifs: ["envelope", "cake", "flower"], theme: "pastel-romance" },
+  { key: "quizzes", name: "Quizzes", short: "Find out who knows you", headline: "Find out who has been paying attention", description: "Friendship, couple and personality quizzes you write yourself, with scores, leaderboards and one link for everyone.", motifs: ["question", "crown", "bulb"], theme: "kite-day" },
+  { key: "games", name: "Games", short: "For rooms full of people", headline: "Pass the phone around", description: "Truth or dare, would you rather, emoji guessing and more. Play the built-in cards right away or make a version with your own.", motifs: ["dice", "cards", "wheel"], theme: "neon-party" },
+  { key: "creative-studio", name: "Creative studio", short: "Make something worth keeping", headline: "Make something worth keeping", description: "Collages, certificates, name art, scrapbooks and made-up chats, ready to share as a page or download.", motifs: ["camera", "pencil", "trophy"], theme: "cute-cartoon" },
+  { key: "social", name: "Social", short: "Ask, vote and collect", headline: "Get everyone to answer", description: "Question boxes, polls, guestbooks and group lists that friends fill in from their own phones without signing up.", motifs: ["speech", "ballot", "friends"], theme: "anime-inspired" },
+  { key: "festivals", name: "Festivals", short: "Celebrations across traditions", headline: "Every festival on its own terms", description: "Greetings, cards and quizzes for festivals across religions and regions, with the meaning and customs behind each one.", motifs: ["diya", "crescent", "tree"], theme: "festive-traditional" },
+  { key: "occasions", name: "Occasions", short: "Weddings, farewells, first days", headline: "For the days that only come once", description: "Weddings, graduations, farewells, new homes and the days we set aside for parents, teachers and friends.", motifs: ["rings", "gradcap", "house"], theme: "royal-gold" },
+];
+export const CATEGORY = Object.fromEntries(CATEGORIES.map((c) => [c.key, c])) as Record<CategoryKey, Category>;
